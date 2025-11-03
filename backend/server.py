@@ -288,6 +288,9 @@ async def get_task_stats(current_user: User = Depends(get_current_user)):
             due_date = task['due_date']
             if isinstance(due_date, str):
                 due_date = datetime.fromisoformat(due_date)
+            # Ensure due_date is timezone-aware
+            if due_date.tzinfo is None:
+                due_date = due_date.replace(tzinfo=timezone.utc)
             if due_date < now:
                 overdue_tasks += 1
     
